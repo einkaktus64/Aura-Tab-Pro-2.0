@@ -17,7 +17,7 @@ export function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-black/70 backdrop-blur-xl">
+    <header className="glass-strong fixed inset-x-0 top-0 z-50 border-b border-white/10">
       <nav className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-6">
         <a
           href="#overview"
@@ -56,7 +56,7 @@ export function Nav() {
 
       {/* Mobile dropdown */}
       {open && (
-        <ul className="flex flex-col gap-1 border-t border-white/5 bg-black/90 px-6 pb-4 pt-2 text-sm text-neutral-300 md:hidden">
+        <ul className="flex flex-col gap-1 border-t border-white/10 bg-black px-6 pb-4 pt-2 text-sm text-neutral-300 md:hidden">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a

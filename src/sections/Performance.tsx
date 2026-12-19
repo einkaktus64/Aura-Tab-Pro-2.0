@@ -20,8 +20,9 @@ export function Performance() {
   return (
     <section
       id="performance"
-      className="section-anchor px-6 py-24 sm:py-32"
+      className="section-anchor relative px-6 py-24 sm:py-32"
     >
+      <div aria-hidden className="ambient-layer" />
       <div className="mx-auto max-w-3xl">
         <Reveal>
           <p className="mb-4 text-sm font-medium tracking-[0.3em] text-neutral-400 uppercase">
@@ -35,8 +36,10 @@ export function Performance() {
         <div className="mt-10 flex flex-col gap-10">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 0.1}>
-              <h3 className="text-xl font-medium text-white sm:text-2xl">{f.title}</h3>
-              <p className="mt-2 text-base leading-relaxed text-neutral-400">{f.body}</p>
+              <div className="glass rounded-3xl p-6 sm:p-8">
+                <h3 className="text-xl font-medium text-white sm:text-2xl">{f.title}</h3>
+                <p className="mt-2 text-base leading-relaxed text-neutral-400">{f.body}</p>
+              </div>
             </Reveal>
           ))}
         </div>

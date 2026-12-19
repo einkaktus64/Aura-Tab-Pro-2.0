@@ -97,6 +97,9 @@ function Tablet({ finish, explode, autoRotate, reduced }: TabletProps) {
       const mag = 0.025 + len * 0.9;
       const vec = dir.multiplyScalar(mag);
       if (name === 'stylus') vec.multiplyScalar(1.5);
+      // Magic Key sits on the chassis top edge; keep it close by so it
+      // doesn't collide with the exploded-view caption at full spread.
+      if (name === 'magic_key') vec.multiplyScalar(0.45);
       if (name === 'chassis') vec.set(0, 0, 0); // chassis is the anchor
       entries.push({ node, base: node.position.clone(), vec });
     }

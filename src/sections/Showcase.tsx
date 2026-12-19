@@ -27,7 +27,7 @@ export function Showcase() {
       const rect = el.getBoundingClientRect();
       const scrollable = el.offsetHeight - window.innerHeight;
       if (scrollable <= 0) return;
-      const p = clamp((-rect.top / scrollable) * 2);
+      const p = clamp((-rect.top / scrollable) * 2, 0, 2);
       setProgress((prev) => (Math.abs(prev - p) > 0.0004 ? p : prev));
     };
     const onScroll = () => {
@@ -84,7 +84,7 @@ export function Showcase() {
           style={{ opacity: designOp }}
           aria-hidden={designOp < 0.05}
         >
-          <div className="pointer-events-auto">
+          <div className="glass pointer-events-auto rounded-3xl px-6 py-4">
             <p className="mb-3 text-sm font-medium tracking-[0.2em] text-neutral-400 uppercase">
               Pick your finish
             </p>
@@ -96,7 +96,7 @@ export function Showcase() {
                   onClick={() => setFinish(f.id)}
                   aria-label={f.label}
                   aria-pressed={finish === f.id}
-                  className={`group flex flex-col items-center gap-2 rounded-full px-3 py-2 transition-colors ${
+                  className={`group glass flex flex-col items-center gap-2 rounded-2xl px-4 py-2.5 transition-colors ${
                     finish === f.id ? 'text-white' : 'text-neutral-500 hover:text-neutral-300'
                   }`}
                 >

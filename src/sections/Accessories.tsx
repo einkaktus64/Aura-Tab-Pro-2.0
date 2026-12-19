@@ -14,7 +14,8 @@ const ITEMS: { name: string; blurb: string }[] = [
 /** Accessories section — quiet, product-led. */
 export function Accessories() {
   return (
-    <section id="accessories" className="section-anchor px-6 py-24 sm:py-32">
+    <section id="accessories" className="section-anchor relative px-6 py-24 sm:py-32">
+      <div aria-hidden className="ambient-layer" />
       <div className="mx-auto max-w-3xl">
         <Reveal>
           <p className="mb-4 text-sm font-medium tracking-[0.3em] text-neutral-400 uppercase">
@@ -28,8 +29,10 @@ export function Accessories() {
         <div className="mt-10 flex flex-col gap-8">
           {ITEMS.map((item, i) => (
             <Reveal key={item.name} delay={i * 0.1}>
-              <h3 className="text-lg font-medium text-white sm:text-xl">{item.name}</h3>
-              <p className="mt-1 text-base leading-relaxed text-neutral-400">{item.blurb}</p>
+              <div className="glass rounded-2xl p-5 sm:p-6">
+                <h3 className="text-lg font-medium text-white sm:text-xl">{item.name}</h3>
+                <p className="mt-1 text-base leading-relaxed text-neutral-400">{item.blurb}</p>
+              </div>
             </Reveal>
           ))}
         </div>

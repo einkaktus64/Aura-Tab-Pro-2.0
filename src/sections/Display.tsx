@@ -12,8 +12,9 @@ export function Display() {
   return (
     <section
       id="display"
-      className="section-anchor flex min-h-[70vh] flex-col items-center justify-center px-6 py-24 text-center"
+      className="section-anchor relative flex min-h-[70vh] flex-col items-center justify-center px-6 py-24 text-center"
     >
+      <div aria-hidden className="ambient-layer" />
       <Reveal>
         <p className="mb-4 text-sm font-medium tracking-[0.3em] text-neutral-400 uppercase">
           Display
@@ -27,11 +28,13 @@ export function Display() {
         </p>
       </Reveal>
 
-      <div className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 text-center sm:grid-cols-4">
+      <div className="mt-12 grid grid-cols-2 gap-4 text-center sm:grid-cols-4 sm:gap-6">
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.08}>
-            <p className="text-3xl font-semibold text-white sm:text-4xl">{s.value}</p>
-            <p className="mt-1 text-xs tracking-wide text-neutral-500 uppercase">{s.label}</p>
+            <div className="glass rounded-2xl px-4 py-5 sm:px-5 sm:py-6">
+              <p className="text-3xl font-semibold text-white sm:text-4xl">{s.value}</p>
+              <p className="mt-1 text-xs tracking-wide text-neutral-500 uppercase">{s.label}</p>
+            </div>
           </Reveal>
         ))}
       </div>

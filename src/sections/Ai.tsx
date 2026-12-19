@@ -42,7 +42,7 @@ function Typewriter() {
   const done = typed === LINES[line].length;
 
   return (
-    <div className="mx-auto w-full max-w-xl rounded-2xl border border-white/10 bg-neutral-950 p-6 text-left">
+    <div className="glass mx-auto w-full max-w-xl rounded-2xl p-6 text-left">
       <div className="mb-4 flex items-center gap-2 text-xs text-neutral-500">
         <span className="inline-block h-2 w-2 rounded-full bg-emerald-400/80" />
         Aura Intelligence — on-device
@@ -60,7 +60,8 @@ function Typewriter() {
 /** AI section — "Intelligence, built in." Frontend-only mockup, nothing leaves the device. */
 export function Ai() {
   return (
-    <section id="ai" className="section-anchor px-6 py-24 sm:py-32">
+    <section id="ai" className="section-anchor relative px-6 py-24 sm:py-32">
+      <div aria-hidden className="ambient-layer" />
       <div className="mx-auto max-w-3xl text-center">
         <Reveal>
           <p className="mb-4 text-sm font-medium tracking-[0.3em] text-neutral-400 uppercase">
