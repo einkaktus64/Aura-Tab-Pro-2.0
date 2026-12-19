@@ -8,11 +8,7 @@ import { getFinish, type FinishId } from '../finishes';
 const MODEL_URL = `${import.meta.env.BASE_URL}models/aura-tab-pro.glb`;
 
 /** Parts whose material follows the selected finish. */
-const FINISH_PARTS = [
-  'chassis',
-  'keyboard',
-  'stylus',
-] as const;
+const FINISH_PARTS = ['chassis', 'stylus'] as const;
 
 /** Local studio environment: RoomEnvironment baked through PMREM (no CDN). */
 function StudioEnvironment() {

@@ -6,10 +6,6 @@ const ITEMS: { name: string; blurb: string }[] = [
     blurb: 'Pressure, tilt, and haptic feedback — a stylus that feels like ink on glass.',
   },
   {
-    name: 'Aura Keyboard Folio',
-    blurb: 'Backlit keys, a trackpad built in, and a stand that angles just right.',
-  },
-  {
     name: 'Aura Smart Cover',
     blurb: 'Wakes the Tab, sleeps the Tab. Nothing else to think about.',
   },

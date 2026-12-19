@@ -80,9 +80,8 @@ del("plate_cut_fan")
 # Red Magic Key slider on the top edge (replaces the old top buttons)
 magic_key = box(28, 2.6, 3.0) | move(62, hh + 2, 0)
 
-# Accessories retained — stylus lies flat beside the tablet (along Y, not Z)
+# Accessory — stylus lies flat beside the tablet (along Y, not Z)
 stylus = cyl(3.2, 160, 16, axis='y') | move(-hw - 14, 0, 0)
-keyboard = box(248, 92, 6.5) | move(0, 0, -10.0) | bevel("outer_rim", 2, 2)
 
 # Materials
 chassis = chassis | mat("alu", color=(0.12, 0.12, 0.13), metallic=1.0, roughness=0.42)
@@ -96,6 +95,5 @@ rgb_fan_ring = rgb_fan_ring | mat("rgb", color=(0.9, 0.1, 0.15), emissive=(0.6, 
 fan_hub = fan_hub | mat("fan_hub", color=(0.16, 0.16, 0.18), metallic=0.8, roughness=0.4)
 magic_key = magic_key | mat("magic_key", color=(0.75, 0.08, 0.10), emissive=(0.15, 0.02, 0.03), metallic=0.5, roughness=0.3)
 stylus = stylus | mat("stylus", color=(0.16, 0.16, 0.18), metallic=0.8, roughness=0.35)
-keyboard = keyboard | mat("keyboard", color=(0.18, 0.18, 0.20), metallic=0.8, roughness=0.45)
 
-parts = [chassis, display_glass, rear_glass_strip, internals_plate, lens_1, lens_2, flash, rgb_fan_ring, fan_hub, magic_key, stylus, keyboard]
+parts = [chassis, display_glass, rear_glass_strip, internals_plate, lens_1, lens_2, flash, rgb_fan_ring, fan_hub, magic_key, stylus]

@@ -3,7 +3,7 @@ export type FinishId = 'space-black' | 'silver' | 'starlight';
 export interface Finish {
   id: FinishId;
   label: string;
-  /** Body color applied to chassis, keyboard, stylus, buttons, camera island. */
+  /** Body color applied to chassis and stylus. */
   color: string;
   metalness: number;
   roughness: number;
