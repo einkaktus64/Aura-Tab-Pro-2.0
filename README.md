@@ -1,6 +1,6 @@
 # Aura Tab Pro 2.0
 
-A fictional 11-inch Tandem OLED flagship tablet — cinematic product website built with a real 3D model, generated with [Sculta](https://github.com/) and rendered in the browser.
+A fictional 11-inch Tandem OLED flagship tablet — cinematic product website built with a real 3D model, generated with Sculta and rendered in the browser.
 
 ## Stack
 
@@ -16,7 +16,8 @@ A fictional 11-inch Tandem OLED flagship tablet — cinematic product website bu
 - Scroll-driven hero → design → exploded-view choreography on a sticky full-bleed canvas
 - Finish switching (Space Black / Silver / Starlight) that swaps actual 3D materials at runtime
 - Exploded view built from the real GLB parts (radial per-part offsets)
-- Interactive rotation (OrbitControls), auto-rotate in the hero stage
+- Interactive rotation (OrbitControls on fine pointers; manual turntable orbit fallback on touch devices, so page swipes still scroll)
+- Auto-rotate in the hero stage
 - `prefers-reduced-motion` respected everywhere (no auto-rotate, no smooth scroll, instant snaps)
 - Responsive nav with mobile menu; deep-black, Apple-style design language
 
@@ -41,8 +42,9 @@ scripts/aura-tab-pro.sculta
 ```
 
 Verify after every export: the GLB must contain exactly 11 named parts
-(`chassis`, `display_glass`, `camera_island`, `lens_1..3`, `flash`,
-`button_top`, `button_top_2`, `keyboard`, `stylus`) and no helper meshes.
+(`chassis`, `display_glass`, `rear_glass_strip`, `internals_plate`,
+`lens_1`, `lens_2`, `flash`, `rgb_fan_ring`, `fan_hub`, `magic_key`,
+`stylus`) and no helper meshes (`usb_c_port`, `speaker_l`, `speaker_r`).
 
 ## Deployment
 

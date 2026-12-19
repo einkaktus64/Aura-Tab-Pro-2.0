@@ -10,6 +10,14 @@ const MODEL_URL = `${import.meta.env.BASE_URL}models/aura-tab-pro.glb`;
 /** Parts whose material follows the selected finish. */
 const FINISH_PARTS = ['chassis', 'stylus'] as const;
 
+/** Orbit around the model footprint center (stylus extends to x=-0.142
+ *  while the chassis stops at +0.125, so the origin is off-center). */
+const ORBIT_TARGET = new THREE.Vector3(-0.0086, 0, 0);
+
+/** Match OrbitControls autoRotateSpeed=0.6: one revolution in 30/0.6 s. */
+const AUTO_ROTATE_SPEED = 0.6;
+const AUTO_ROTATE_RAD_PER_SEC = (Math.PI * 2 * AUTO_ROTATE_SPEED) / 30;
+
 /** Local studio environment: RoomEnvironment baked through PMREM (no CDN). */
 function StudioEnvironment() {
   const gl = useThree((s) => s.gl);
@@ -97,6 +105,16 @@ function Tablet({ finish, explode, autoRotate, reduced }: TabletProps) {
 
   const explodeCurrent = useRef(0);
 
+  /** Touch devices must keep native scrolling: OrbitControls' connect()
+   *  sets touch-action:none on the canvas (even when enabled={false}),
+   *  which would block page swipes. Detect a coarse pointer and skip the
+   *  controls entirely; rotate the camera manually instead. */
+  const coarse = useMemo(
+    () => window.matchMedia('(pointer: coarse)').matches,
+    [],
+  );
+  const orbit = useRef<THREE.Spherical | null>(null);
+
   useFrame((state, delta) => {
     // Explode amount: snap when reduced motion, otherwise damp toward target.
     const target = explode;
@@ -116,24 +134,42 @@ function Tablet({ finish, explode, autoRotate, reduced }: TabletProps) {
     const wantZoom = Math.min(1, Math.max(0.4, aspect));
     cam.zoom = THREE.MathUtils.lerp(cam.zoom, wantZoom, Math.min(1, delta * 4));
     cam.updateProjectionMatrix();
+
+    // Manual turntable when OrbitControls is skipped (touch devices):
+    // keeps the same framing/auto-rotation without hijacking scroll.
+    if (coarse) {
+      if (!orbit.current) {
+        orbit.current = new THREE.Spherical().setFromVector3(
+          cam.position.clone().sub(ORBIT_TARGET),
+        );
+      }
+      const orbitS = orbit.current;
+      if (autoRotate && !reduced) {
+        orbitS.theta += AUTO_ROTATE_RAD_PER_SEC * delta;
+      }
+      cam.position.setFromSpherical(orbitS).add(ORBIT_TARGET);
+      cam.lookAt(ORBIT_TARGET);
+    }
   });
 
   return (
     <>
       <primitive object={scene} />
-      <OrbitControls
-        // Orbit around the model footprint center (stylus extends to x=-0.142
-        // while the chassis stops at +0.125, so the origin is off-center).
-        target={[-0.0086, 0, 0]}
-        enablePan={false}
-        enableZoom={false}
-        enableDamping={!reduced}
-        dampingFactor={0.08}
-        autoRotate={autoRotate && !reduced}
-        autoRotateSpeed={0.6}
-        minPolarAngle={Math.PI * 0.2}
-        maxPolarAngle={Math.PI * 0.62}
-      />
+      {!coarse && (
+        <OrbitControls
+          // Orbit around the model footprint center (stylus extends to
+          // x=-0.142 while the chassis stops at +0.125, off-center).
+          target={[ORBIT_TARGET.x, ORBIT_TARGET.y, ORBIT_TARGET.z]}
+          enablePan={false}
+          enableZoom={false}
+          enableDamping={!reduced}
+          dampingFactor={0.08}
+          autoRotate={autoRotate && !reduced}
+          autoRotateSpeed={AUTO_ROTATE_SPEED}
+          minPolarAngle={Math.PI * 0.2}
+          maxPolarAngle={Math.PI * 0.62}
+        />
+      )}
     </>
   );
 }
