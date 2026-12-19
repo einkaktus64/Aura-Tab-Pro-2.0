@@ -1,0 +1,52 @@
+import { Reveal } from '../components/Reveal';
+
+const PRICES: { finish: string; price: string }[] = [
+  { finish: 'Space Black', price: '$799' },
+  { finish: 'Silver', price: '$799' },
+  { finish: 'Starlight', price: '$799' },
+];
+
+/** Finale — "Your next dimension." plus Buy anchor and footer. */
+export function Finale() {
+  return (
+    <>
+      <section id="buy" className="section-anchor flex min-h-[70vh] flex-col items-center justify-center px-6 py-24 text-center">
+        <Reveal>
+          <p className="mb-4 text-sm font-medium tracking-[0.3em] text-neutral-400 uppercase">
+            Buy
+          </p>
+          <h2 className="text-5xl font-semibold tracking-tight text-white sm:text-6xl">
+            Your next dimension.
+          </h2>
+        </Reveal>
+
+        <div className="mt-12 flex flex-col gap-2">
+          {PRICES.map((p, i) => (
+            <Reveal key={p.finish} delay={i * 0.08}>
+              <div className="flex items-center justify-between gap-6 text-base">
+                <span className="text-neutral-400">{p.finish}</span>
+                <span className="font-medium text-white">{p.price}</span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal delay={0.3}>
+          <a
+            href="#overview"
+            className="mt-12 inline-block rounded-full border border-white/10 bg-white/5 px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10"
+          >
+            Pre-order now
+          </a>
+        </Reveal>
+      </section>
+
+      <footer className="border-t border-white/5 px-6 py-12 text-center text-xs text-neutral-600">
+        <p>
+          Aura Tab Pro is a fictional product built for this demo. No data, tracking, or network
+          calls — everything runs on-device.
+        </p>
+      </footer>
+    </>
+  );
+}

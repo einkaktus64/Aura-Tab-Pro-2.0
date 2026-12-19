@@ -13,12 +13,12 @@ hh = H / 2
 path_pts = [(125, 79.5), (123.26, 86.0), (118.5, 90.76), (112, 92.5), (-112, 92.5), (-118.5, 90.76), (-123.26, 86.0), (-125, 79.5), (-125, -79.5), (-123.26, -86.0), (-118.5, -90.76), (-112, -92.5), (112, -92.5), (118.5, -90.76), (123.26, -86.0), (125, -79.5)]
 
 chassis = extrude2d(path_pts, -T / 2, T / 2)
-display_glass = box(246, 180, 0.7) | move(0, 0, T / 2 + 0.35)
-camera_island = box(58, 40, 1.8) | move(hw - 69, hh - 34, -T / 2 - 0.9)
-lens_1 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 26, -T / 2 - 1.0)
-lens_2 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 48, -T / 2 - 1.0)
-lens_3 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 62, -T / 2 - 1.0)
-flash = cyl(4.0, 1.2, 20) | move(hw - 34, hh - 34, -T / 2 - 1.1)
+display_glass = box(246, 180, 2.5) | move(0, 0, T / 2 + 1.25)
+camera_island = box(58, 40, 1.8) | move(hw - 69, hh - 34, -3.6)
+lens_1 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 26, -5.7)
+lens_2 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 48, -5.7)
+lens_3 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 62, -5.7)
+flash = cyl(4.0, 1.2, 20) | move(hw - 34, hh - 34, -5.1)
 
 usb_c_port = box(26, 6, 3.2) | move(0, -hh + 0.5, 0)
 speaker_l = box(9, 4, 2.0) | move(-70, -hh + 0.6, 0)
@@ -26,12 +26,15 @@ speaker_r = box(9, 4, 2.0) | move(70, -hh + 0.6, 0)
 chassis = cut(chassis, usb_c_port)
 chassis = cut(chassis, speaker_l)
 chassis = cut(chassis, speaker_r)
+del("usb_c_port")
+del("speaker_l")
+del("speaker_r")
 
-button_top = box(22, 4, 3.0) | move(hw - 50, hh - 1, 0)
-button_top_2 = box(16, 4, 3.0) | move(hw - 78, hh - 1, 0)
+button_top = box(22, 3, 2.6) | move(hw - 50, hh + 2, 0)
+button_top_2 = box(16, 3, 2.6) | move(hw - 78, hh + 2, 0)
 
 stylus = cyl(3.2, 205, 16) | move(-hw - 14, 0, 0)
-keyboard = box(248, 92, 6.5) | move(0, 0, 0) | bevel("outer_rim", 2, 2)
+keyboard = box(248, 92, 6.5) | move(0, 0, -10.0) | bevel("outer_rim", 2, 2)
 
 chassis = chassis | mat("alu", color=(0.12, 0.12, 0.13), metallic=1.0, roughness=0.42)
 display_glass = display_glass | mat("glass", color=(0.02, 0.03, 0.05), metallic=0.2, roughness=0.08)
