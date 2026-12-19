@@ -1,3 +1,4 @@
+import { Logo } from '../components/Logo';
 import { Reveal } from '../components/Reveal';
 
 const PRICES: { finish: string; price: string }[] = [
@@ -12,9 +13,12 @@ export function Finale() {
     <>
       <section id="buy" className="section-anchor flex min-h-[70vh] flex-col items-center justify-center px-6 py-24 text-center">
         <Reveal>
-          <p className="mb-4 text-sm font-medium tracking-[0.3em] text-neutral-400 uppercase">
-            Buy
-          </p>
+          <div className="flex flex-col items-center gap-4">
+            <Logo size={48} />
+            <p className="text-sm font-medium tracking-[0.3em] text-neutral-400 uppercase">
+              Buy
+            </p>
+          </div>
           <h2 className="text-5xl font-semibold tracking-tight text-white sm:text-6xl">
             Your next dimension.
           </h2>

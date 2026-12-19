@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Logo } from './Logo';
 
 const LINKS = [
   { label: 'Overview', href: '#overview' },
@@ -23,7 +24,7 @@ export function Nav() {
           className="flex items-center gap-2 text-sm font-medium tracking-tight text-white"
           onClick={() => setOpen(false)}
         >
-          <span className="inline-block h-2 w-2 rounded-full bg-gradient-to-br from-indigo-400 to-fuchsia-500" />
+          <Logo size={32} />
           Aura&nbsp;Tab&nbsp;Pro
         </a>
 

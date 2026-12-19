@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ThreeScene } from '../components/ThreeScene';
+import { Logo } from '../components/Logo';
 import { FINISHES, type FinishId } from '../finishes';
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -65,6 +66,7 @@ export function Showcase() {
           style={{ opacity: heroOp }}
           aria-hidden={heroOp < 0.05}
         >
+          <Logo size={52} />
           <p className="text-sm font-medium tracking-[0.3em] text-neutral-400 uppercase">
             Aura Tab Pro
           </p>
@@ -129,8 +131,8 @@ export function Showcase() {
             Every part. Nothing hidden.
           </h2>
           <p className="max-w-md text-base text-neutral-400">
-            Eleven machined pieces — display glass, rear glass strip, RGB fan, stylus — pulled
-            apart in the very geometry that ships.
+            Twenty-five machined pieces — display glass, rear glass strip, RGB fan, stylus —
+            pulled apart in the very geometry that ships.
           </p>
         </div>
       </div>

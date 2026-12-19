@@ -12,10 +12,11 @@ A fictional 11-inch Tandem OLED flagship tablet — cinematic product website bu
 
 ## Features
 
-- Real GLB model (`public/models/aura-tab-pro.glb`, 11 parts) generated from `scripts/aura-tab-pro.sculta`
+- Real GLB model (`public/models/aura-tab-pro.glb`, 25 named nodes / 19 unique meshes / 16 materials) generated from `scripts/aura-tab-pro.sculta`
 - Scroll-driven hero → design → exploded-view choreography on a sticky full-bleed canvas
 - Finish switching (Space Black / Silver / Starlight) that swaps actual 3D materials at runtime
 - Exploded view built from the real GLB parts (radial per-part offsets)
+- Custom SVG logo (slab silhouette + gradient aura blade + red Magic Key) in the nav, hero, and finale
 - Interactive rotation (OrbitControls on fine pointers; manual turntable orbit fallback on touch devices, so page swipes still scroll)
 - Auto-rotate in the hero stage
 - `prefers-reduced-motion` respected everywhere (no auto-rotate, no smooth scroll, instant snaps)
@@ -41,10 +42,14 @@ scripts/aura-tab-pro.sculta
   → public/models/aura-tab-pro.glb
 ```
 
-Verify after every export: the GLB must contain exactly 11 named parts
-(`chassis`, `display_glass`, `rear_glass_strip`, `internals_plate`,
-`lens_1`, `lens_2`, `flash`, `rgb_fan_ring`, `fan_hub`, `magic_key`,
-`stylus`) and no helper meshes (`usb_c_port`, `speaker_l`, `speaker_r`).
+Verify after every export: the GLB must contain exactly 25 named nodes
+(`chassis`, `display_glass`, `rear_glass_strip`, `internals_plate`, `lens_1`,
+`lens_2`, `flash`, `lens_ring_1`, `lens_ring_2`, `rgb_fan_ring`, `fan_hub`,
+`fan_blades`, `shield_can_soc`, `soc_die`, `battery_cell`, `ribbon_fpcs`,
+`connector_hdr`, `side_btn_power`, `side_btn_vol_up`, `side_btn_vol_dn`,
+`usb_tongue`, `speaker_grille_l`, `speaker_grille_r`, `magic_key`, `stylus`)
+and no helper cutters (`rear_pocket`, `usb_c_port`, `speaker_l/r`,
+`antenna_l/r`, `glass_cut_*`, `plate_cut_*`, `btn_recess_*`).
 
 ## Deployment
 
