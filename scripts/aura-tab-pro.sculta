@@ -1,10 +1,13 @@
 # Aura Tab Pro 2.0 — 3D model source
-# Z-up. Tablet lies in XY plane: X width (250mm), Y depth (185mm), Z thickness (5.1mm)
+# iPad Pro silhouette x RedMagic Astra gaming design.
+# Z-up. Tablet lies in XY plane: X width (250mm), Y height (185mm), Z thickness (6.9mm).
+# Display face is +Z. Rear (-Z) carries a transparent glass strip with flush camera,
+# flash, RGB fan ring and faux schematic internals. Red Magic Key slider on top edge.
 units("mm")
 
 W = 250
 H = 185
-T = 5.1
+T = 6.9
 R = 13
 hw = W / 2
 hh = H / 2
@@ -12,40 +15,87 @@ hh = H / 2
 # Rounded-rectangle corners (4 arcs of 4 points each)
 path_pts = [(125, 79.5), (123.26, 86.0), (118.5, 90.76), (112, 92.5), (-112, 92.5), (-118.5, 90.76), (-123.26, 86.0), (-125, 79.5), (-125, -79.5), (-123.26, -86.0), (-118.5, -90.76), (-112, -92.5), (112, -92.5), (118.5, -90.76), (123.26, -86.0), (125, -79.5)]
 
+# Unibody aluminum slab
 chassis = extrude2d(path_pts, -T / 2, T / 2)
-display_glass = box(246, 180, 2.5) | move(0, 0, T / 2 + 1.25)
-camera_island = box(58, 40, 1.8) | move(hw - 69, hh - 34, -3.6)
-lens_1 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 26, -5.7)
-lens_2 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 48, -5.7)
-lens_3 = cyl(6.5, 2.2, 24) | move(hw - 69, hh - 62, -5.7)
-flash = cyl(4.0, 1.2, 20) | move(hw - 34, hh - 34, -5.1)
 
+# Rear strip recess (transparent glass window sits flush in it)
+rear_pocket = box(210, 34, 3.0) | move(0, 52, -T / 2 + 1.5)
 usb_c_port = box(26, 6, 3.2) | move(0, -hh + 0.5, 0)
 speaker_l = box(9, 4, 2.0) | move(-70, -hh + 0.6, 0)
 speaker_r = box(9, 4, 2.0) | move(70, -hh + 0.6, 0)
+chassis = cut(chassis, rear_pocket)
 chassis = cut(chassis, usb_c_port)
 chassis = cut(chassis, speaker_l)
 chassis = cut(chassis, speaker_r)
+del("rear_pocket")
 del("usb_c_port")
 del("speaker_l")
 del("speaker_r")
 
-button_top = box(22, 3, 2.6) | move(hw - 50, hh + 2, 0)
-button_top_2 = box(16, 3, 2.6) | move(hw - 78, hh + 2, 0)
+# Front display glass, flush on +Z face
+display_glass = box(246, 180, 2.5) | move(0, 0, T / 2 + 1.25)
 
-stylus = cyl(3.2, 205, 16) | move(-hw - 14, 0, 0)
+# Transparent rear glass strip, flush in the rear pocket (inset 2mm from pocket walls)
+rear_glass_strip = box(206, 30, 0.7) | move(0, 52, -T / 2 + 0.35)
+
+# Faux schematic internals plate behind the glass
+internals_plate = box(196, 26, 1.2) | move(0, 52, -1.6)
+
+# Flush cameras + flash (front face coplanar with rear glass at z = -T/2)
+lens_1 = cyl(5.6, 2.4, 24) | move(-72, 52, -T / 2 + 1.2)
+lens_2 = cyl(5.6, 2.4, 24) | move(-92, 52, -T / 2 + 1.2)
+flash = cyl(3.5, 2.4, 20) | move(-45, 52, -T / 2 + 1.2)
+
+# RGB fan ring + hub, inside the pocket, visible through the glass
+rgb_fan_ring = torus(11, 1.2) | move(55, 52, -1.8)
+fan_hub = cyl(4.5, 1.4, 24) | move(55, 52, -1.8)
+
+# Cut clearance holes so flush parts pass through glass and plate without overlap
+glass_cut_lens_1 = cyl(6.0, 1.4, 24) | move(-72, 52, -T / 2 + 0.35)
+glass_cut_lens_2 = cyl(6.0, 1.4, 24) | move(-92, 52, -T / 2 + 0.35)
+glass_cut_flash = cyl(4.2, 1.4, 20) | move(-45, 52, -T / 2 + 0.35)
+glass_cut_fan = cyl(12.8, 1.4, 32) | move(55, 52, -T / 2 + 0.35)
+rear_glass_strip = cut(rear_glass_strip, glass_cut_lens_1)
+rear_glass_strip = cut(rear_glass_strip, glass_cut_lens_2)
+rear_glass_strip = cut(rear_glass_strip, glass_cut_flash)
+rear_glass_strip = cut(rear_glass_strip, glass_cut_fan)
+del("glass_cut_lens_1")
+del("glass_cut_lens_2")
+del("glass_cut_flash")
+del("glass_cut_fan")
+
+plate_cut_lens_1 = cyl(6.2, 3.0, 24) | move(-72, 52, -1.6)
+plate_cut_lens_2 = cyl(6.2, 3.0, 24) | move(-92, 52, -1.6)
+plate_cut_flash = cyl(4.2, 3.0, 20) | move(-45, 52, -1.6)
+plate_cut_fan = cyl(12.8, 3.0, 32) | move(55, 52, -1.6)
+internals_plate = cut(internals_plate, plate_cut_lens_1)
+internals_plate = cut(internals_plate, plate_cut_lens_2)
+internals_plate = cut(internals_plate, plate_cut_flash)
+internals_plate = cut(internals_plate, plate_cut_fan)
+del("plate_cut_lens_1")
+del("plate_cut_lens_2")
+del("plate_cut_flash")
+del("plate_cut_fan")
+
+# Red Magic Key slider on the top edge (replaces the old top buttons)
+magic_key = box(28, 2.6, 3.0) | move(62, hh + 2, 0)
+
+# Accessories retained — stylus lies flat beside the tablet (along Y, not Z)
+stylus = cyl(3.2, 160, 16, axis='y') | move(-hw - 14, 0, 0)
 keyboard = box(248, 92, 6.5) | move(0, 0, -10.0) | bevel("outer_rim", 2, 2)
 
+# Materials
 chassis = chassis | mat("alu", color=(0.12, 0.12, 0.13), metallic=1.0, roughness=0.42)
 display_glass = display_glass | mat("glass", color=(0.02, 0.03, 0.05), metallic=0.2, roughness=0.08)
-camera_island = camera_island | mat("island", color=(0.14, 0.14, 0.15), metallic=1.0, roughness=0.35)
+rear_glass_strip = rear_glass_strip | mat("rear_glass", color=(0.55, 0.55, 0.62), transmission=0.9, ior=1.5, roughness=0.05)
+internals_plate = internals_plate | mat("internals", color=(0.10, 0.35, 0.28), metallic=0.6, roughness=0.5)
 lens_1 = lens_1 | mat("lens", color=(0.05, 0.05, 0.06), metallic=1.0, roughness=0.1)
 lens_2 = lens_2 | mat("lens", color=(0.05, 0.05, 0.06), metallic=1.0, roughness=0.1)
-lens_3 = lens_3 | mat("lens", color=(0.05, 0.05, 0.06), metallic=1.0, roughness=0.1)
 flash = flash | mat("flash", color=(0.85, 0.8, 0.55), metallic=0.9, roughness=0.3)
-button_top = button_top | mat("btn", color=(0.2, 0.2, 0.22), metallic=0.8, roughness=0.4)
-button_top_2 = button_top_2 | mat("btn", color=(0.2, 0.2, 0.22), metallic=0.8, roughness=0.4)
+rgb_fan_ring = rgb_fan_ring | mat("rgb", color=(0.9, 0.1, 0.15), emissive=(0.6, 0.05, 0.1), roughness=0.4)
+fan_hub = fan_hub | mat("fan_hub", color=(0.16, 0.16, 0.18), metallic=0.8, roughness=0.4)
+magic_key = magic_key | mat("magic_key", color=(0.75, 0.08, 0.10), emissive=(0.15, 0.02, 0.03), metallic=0.5, roughness=0.3)
 stylus = stylus | mat("stylus", color=(0.16, 0.16, 0.18), metallic=0.8, roughness=0.35)
-keyboard = keyboard | mat("keyboard", color=(0.18, 0.18, 0.20), metallic=0.6, roughness=0.5)
+keyboard = keyboard | mat("keyboard", color=(0.18, 0.18, 0.20), metallic=0.8, roughness=0.45)
 
-parts = [chassis, display_glass, camera_island, lens_1, lens_2, lens_3, flash, button_top, button_top_2, stylus, keyboard]
+parts = [chassis, display_glass, rear_glass_strip, internals_plate, lens_1, lens_2, flash, rgb_fan_ring, fan_hub, magic_key, stylus, keyboard]

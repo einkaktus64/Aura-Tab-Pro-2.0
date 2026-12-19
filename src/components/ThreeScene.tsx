@@ -12,9 +12,6 @@ const FINISH_PARTS = [
   'chassis',
   'keyboard',
   'stylus',
-  'button_top',
-  'button_top_2',
-  'camera_island',
 ] as const;
 
 /** Local studio environment: RoomEnvironment baked through PMREM (no CDN). */
