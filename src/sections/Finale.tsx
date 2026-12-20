@@ -1,3 +1,4 @@
+import { GlassPanel } from '../components/Glass';
 import { Logo } from '../components/Logo';
 import { Reveal } from '../components/Reveal';
 
@@ -28,10 +29,10 @@ export function Finale() {
         <div className="mt-12 flex w-full max-w-md flex-col gap-3">
           {PRICES.map((p, i) => (
             <Reveal key={p.finish} delay={i * 0.08}>
-              <div className="glass flex items-center justify-between gap-6 rounded-2xl px-5 py-4 text-base">
+              <GlassPanel className="flex items-center justify-between gap-6 rounded-2xl px-5 py-4 text-base">
                 <span className="text-neutral-400">{p.finish}</span>
                 <span className="font-medium text-white">{p.price}</span>
-              </div>
+              </GlassPanel>
             </Reveal>
           ))}
         </div>

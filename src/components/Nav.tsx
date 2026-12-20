@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { GlassPanel } from './Glass';
 import { Logo } from './Logo';
 
 const LINKS = [
@@ -19,7 +20,7 @@ export function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
-      <div className="glass-strong mx-auto flex h-14 max-w-6xl items-center gap-4 rounded-full px-5 sm:px-6">
+      <GlassPanel variant="strong" tilt={false} className="mx-auto flex h-14 max-w-6xl items-center gap-4 rounded-full px-5 sm:px-6">
         <a
           href="#overview"
           className="flex items-center gap-2 text-sm font-medium tracking-tight text-white"
@@ -53,7 +54,7 @@ export function Nav() {
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
-      </div>
+      </GlassPanel>
 
       {/* Mobile menu — opaque capsule floating below the pill */}
       {open && (

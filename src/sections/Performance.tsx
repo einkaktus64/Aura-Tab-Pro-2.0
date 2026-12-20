@@ -1,3 +1,4 @@
+import { GlassPanel } from '../components/Glass';
 import { Reveal } from '../components/Reveal';
 
 const FEATURES: { title: string; body: string }[] = [
@@ -36,10 +37,10 @@ export function Performance() {
         <div className="mt-10 flex flex-col gap-10">
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 0.1}>
-              <div className="glass rounded-3xl p-6 sm:p-8">
+              <GlassPanel className="rounded-3xl p-6 sm:p-8">
                 <h3 className="text-xl font-medium text-white sm:text-2xl">{f.title}</h3>
                 <p className="mt-2 text-base leading-relaxed text-neutral-400">{f.body}</p>
-              </div>
+              </GlassPanel>
             </Reveal>
           ))}
         </div>

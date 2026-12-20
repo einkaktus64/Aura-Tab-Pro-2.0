@@ -1,3 +1,4 @@
+import { GlassPanel } from '../components/Glass';
 import { Reveal } from '../components/Reveal';
 
 const ITEMS: { name: string; blurb: string }[] = [
@@ -29,10 +30,10 @@ export function Accessories() {
         <div className="mt-10 flex flex-col gap-8">
           {ITEMS.map((item, i) => (
             <Reveal key={item.name} delay={i * 0.1}>
-              <div className="glass rounded-3xl p-5 sm:p-6">
+              <GlassPanel className="rounded-3xl p-5 sm:p-6">
                 <h3 className="text-lg font-medium text-white sm:text-xl">{item.name}</h3>
                 <p className="mt-1 text-base leading-relaxed text-neutral-400">{item.blurb}</p>
-              </div>
+              </GlassPanel>
             </Reveal>
           ))}
         </div>

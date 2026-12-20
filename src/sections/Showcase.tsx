@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { ThreeScene } from '../components/ThreeScene';
+import { GlassButton, GlassPanel } from '../components/Glass';
 import { Logo } from '../components/Logo';
 import { FINISHES, type FinishId } from '../finishes';
 
@@ -84,19 +85,19 @@ export function Showcase() {
           style={{ opacity: designOp }}
           aria-hidden={designOp < 0.05}
         >
-          <div className="glass pointer-events-auto rounded-3xl px-6 py-4">
+          <GlassPanel className="pointer-events-auto rounded-3xl px-6 py-4">
             <p className="mb-3 text-sm font-medium tracking-[0.2em] text-neutral-400 uppercase">
               Pick your finish
             </p>
             <div className="flex gap-4">
               {FINISHES.map((f) => (
-                <button
+                <GlassButton
                   key={f.id}
                   type="button"
                   onClick={() => setFinish(f.id)}
                   aria-label={f.label}
                   aria-pressed={finish === f.id}
-                  className={`group glass flex flex-col items-center gap-2 rounded-3xl px-4 py-2.5 transition-colors ${
+                  className={`group flex flex-col items-center gap-2 rounded-3xl px-4 py-2.5 ${
                     finish === f.id ? 'text-white' : 'text-neutral-500 hover:text-neutral-300'
                   }`}
                 >
@@ -109,10 +110,10 @@ export function Showcase() {
                     }}
                   />
                   <span className="text-xs tracking-wide">{f.label}</span>
-                </button>
+                </GlassButton>
               ))}
             </div>
-          </div>
+          </GlassPanel>
           <p className="max-w-md text-sm text-neutral-500">
             Space Black, Silver, or Starlight — each finish changes the model you see above.
           </p>

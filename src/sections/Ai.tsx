@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import { GlassPanel } from '../components/Glass';
 import { Reveal } from '../components/Reveal';
 
 const LINES = [
@@ -42,7 +43,7 @@ function Typewriter() {
   const done = typed === LINES[line].length;
 
   return (
-    <div className="glass mx-auto w-full max-w-xl rounded-3xl p-6 text-left">
+    <GlassPanel className="mx-auto w-full max-w-xl rounded-3xl p-6 text-left">
       <div className="mb-4 flex items-center gap-2 text-xs text-neutral-500">
         <span className="inline-block h-2 w-2 rounded-full bg-emerald-400/80" />
         Aura Intelligence — on-device
@@ -53,7 +54,7 @@ function Typewriter() {
           <span className="ml-0.5 inline-block h-[1.1em] w-[2px] animate-pulse bg-neutral-300 align-middle" />
         )}
       </p>
-    </div>
+    </GlassPanel>
   );
 }
 
