@@ -2,7 +2,7 @@ import { GlassPanel } from '../components/Glass';
 import { Reveal } from '../components/Reveal';
 
 const STATS: { value: string; label: string }[] = [
-  { value: '11″', label: 'Tandem OLED' },
+  { value: '11"', label: 'Tandem OLED' },
   { value: '120 Hz', label: 'ProMotion adaptive' },
   { value: '1,600 nits', label: 'Peak HDR brightness' },
   { value: '100% DCI-P3', label: 'Wide color' },
