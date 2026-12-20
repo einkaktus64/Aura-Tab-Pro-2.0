@@ -131,7 +131,7 @@ export function Showcase() {
             Every part. Nothing hidden.
           </h2>
           <p className="max-w-md text-base text-neutral-400">
-            Twenty-seven machined pieces — cover glass, camera modules, rear glass strip, RGB fan, stylus —
+            Thirty machined pieces — cover glass, camera modules, rear glass strip, RGB fan, stylus —
             pulled apart in the very geometry that ships.
           </p>
         </div>

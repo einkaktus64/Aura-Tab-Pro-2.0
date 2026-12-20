@@ -1,13 +1,15 @@
-# Aura Tab Pro 2.0 — 3D model source (v3 material/realism rework)
+# Aura Tab Pro 2.0 — 3D model source (v4 realism pass)
 # iPad Pro silhouette x RedMagic Astra gaming design.
 # Z-up. Tablet lies in XY plane: X width (250mm), Y height (185mm), Z thickness (6.9mm).
 # Display face is +Z. Rear (-Z) carries a transparent glass strip with flush camera,
 # flash, RGB fan ring and faux schematic internals. Red Magic Key slider on top edge.
 # v3: cover glass follows the chassis outline (rounded corners, was a sharp box),
 # camera modules get matte barrels seated behind glossy glass caps flush with the
-# rear glass, and every material is tuned for a matte-vs-shiny split: matte
-# anodized body, matte PCB/plastic/ribbons, glossy cover glass, lens caps, machined
-# rings, steel shield can, silicon die, gold USB tongue, red accents.
+# rear glass, and every material is tuned for a matte-vs-shiny split.
+# v4 realism: chamfered unibody rims, slotted speaker grilles, vented shield can,
+# stacked SoC package, pouch battery, pinned board-to-board header, hollow lens
+# barrels with domed glass caps, copper trace network + SMD component bank on the
+# plate — the internals read as a real motherboard, not colored blocks.
 units("mm")
 
 W = 250
@@ -54,12 +56,14 @@ rear_glass_strip = box(206, 30, 0.7) | move(0, 52, -T / 2 + 0.35)
 # Faux schematic internals plate behind the glass
 internals_plate = box(204, 26, 1.2) | move(0, 52, -1.6)
 
-# v3 camera modules: matte barrel seated behind the glass, glossy glass cap flush
-# with the rear glass outer face (z = -T/2), machined shiny ring around the barrel.
-lens_1 = cyl(5.6, 1.6, 24) | move(-72, 52, -1.85)
-lens_2 = cyl(5.6, 1.6, 24) | move(-92, 52, -1.85)
-lens_cap_1 = cyl(4.8, 0.8, 24) | move(-72, 52, -T / 2 + 0.4)
-lens_cap_2 = cyl(4.8, 0.8, 24) | move(-92, 52, -T / 2 + 0.4)
+# v4 camera modules: hollow matte barrel (pipe), domed glossy glass cap revolved
+# from an arc profile so the dome sits flush with the rear glass outer face,
+# machined shiny ring around the barrel.
+lens_1 = pipe(5.6, 4.4, 1.6) | move(-72, 52, -1.85)
+lens_2 = pipe(5.6, 4.4, 1.6) | move(-92, 52, -1.85)
+cap_prof = [(0, -3.45), (2.5, -3.38), (4.0, -3.2), (4.8, -2.9), (4.8, -2.65)]
+lens_cap_1 = revolve(cap_prof, 24) | move(-72, 52, 0)
+lens_cap_2 = revolve(cap_prof, 24) | move(-92, 52, 0)
 flash = cyl(3.5, 2.4, 20) | move(-45, 52, -T / 2 + 1.2)
 
 lens_ring_1 = torus(6.35, 0.55, 32) | move(-72, 52, -2.25)
@@ -92,20 +96,77 @@ del("plate_cut_lens_2")
 del("plate_cut_flash")
 del("plate_cut_fan")
 
+# v4 copper trace network + solder pads on the plate top face (free of component
+# footprints and cutouts), plus an SMD component bank (chip rows + two cylinders)
+trace_h1 = box(30, 0.8, 0.15) | move(85, 42.5, -0.925)
+trace_h2 = box(30, 0.8, 0.15) | move(85, 58.5, -0.925)
+trace_v1 = box(0.8, 16, 0.15) | move(85, 50.5, -0.925)
+trace_h3 = box(60, 0.8, 0.15) | move(-70, 62.5, -0.925)
+trace_s1 = box(6, 0.8, 0.15) | move(37, 40.5, -0.925)
+trace_h4 = box(16, 0.8, 0.15) | move(-22, 63.5, -0.925)
+pad_1 = cyl(0.9, 0.15, 16) | move(70, 42.5, -0.925)
+pad_2 = cyl(0.9, 0.15, 16) | move(100, 42.5, -0.925)
+pad_3 = cyl(0.9, 0.15, 16) | move(70, 58.5, -0.925)
+pad_4 = cyl(0.9, 0.15, 16) | move(100, 58.5, -0.925)
+pad_5 = cyl(0.9, 0.15, 16) | move(-100, 62.5, -0.925)
+pad_6 = cyl(0.9, 0.15, 16) | move(-40, 62.5, -0.925)
+pad_7 = cyl(0.9, 0.15, 16) | move(34, 40.5, -0.925)
+pad_8 = cyl(0.9, 0.15, 16) | move(40, 40.5, -0.925)
+pad_9 = cyl(0.9, 0.15, 16) | move(-30, 63.5, -0.925)
+pad_10 = cyl(0.9, 0.15, 16) | move(-14, 63.5, -0.925)
+pcb_traces = [trace_h1, trace_h2, trace_v1, trace_h3, trace_s1, trace_h4, pad_1, pad_2, pad_3, pad_4, pad_5, pad_6, pad_7, pad_8, pad_9, pad_10]
+del("trace_h1")
+del("trace_h2")
+del("trace_v1")
+del("trace_h3")
+del("trace_s1")
+del("trace_h4")
+del("pad_1")
+del("pad_2")
+del("pad_3")
+del("pad_4")
+del("pad_5")
+del("pad_6")
+del("pad_7")
+del("pad_8")
+del("pad_9")
+del("pad_10")
+smd_row_a = [box(1.4, 0.7, 0.45) | move(x, 46, -0.775) for x in [70, 74, 78, 82, 88, 92]]
+smd_row_b = [box(1.4, 0.7, 0.45) | move(x, 62, -0.775) for x in [70, 74, 78, 82, 86, 90]]
+smd_row_c = [box(1.4, 0.7, 0.45) | move(x, 60.5, -0.775) for x in [-96, -92, -88]]
+smd_row_d = [box(1.4, 0.7, 0.45) | move(x, 42, -0.775) for x in [-98, -94, -90]]
+smd_caps = [cyl(1.0, 0.45, 16) | move(-86, 42, -0.775), cyl(1.0, 0.45, 16) | move(94, 50, -0.775)]
+smd_parts = smd_row_a + smd_row_b + smd_row_c + smd_row_d + smd_caps
+
 # RGB fan ring + hub + blades, inside the pocket, visible through the glass
 rgb_fan_ring = torus(11, 1.2, 32) | move(55, 52, -1.8)
 fan_hub = cyl(4.5, 1.4, 24) | move(55, 52, -1.8)
 # 7 blades radiating from the hub (list pipes as a union -> one mesh, one node)
 fan_blades = [box(4.2, 1.8, 1.0) | rot(0, 0, i * 0.8975979238399714) | move(55 + 6.9 * cos(i * 0.8975979238399714), 52 + 6.9 * sin(i * 0.8975979238399714), -1.8) for i in range(7)]
 
-# Faux schematic internals on/behind the plate (seated flush on plate + pocket floor)
+# v4 schematic internals: vented shield can, stacked SoC package (substrate +
+# die), pouch battery, amber FPC ribbons, pinned board-to-board header
 shield_can_soc = box(24, 18, 0.55) | move(-24, 52, -0.725)
-soc_die = box(12, 10, 0.55) | move(2, 52, -0.725)
-battery_cell = box(60, 20, 0.55) | move(0, 52, -2.475)
+vent_1 = cyl(1.0, 1.4, 16) | move(-28, 47, -0.725)
+vent_2 = cyl(1.0, 1.4, 16) | move(-20, 47, -0.725)
+vent_3 = cyl(1.0, 1.4, 16) | move(-28, 57, -0.725)
+vent_4 = cyl(1.0, 1.4, 16) | move(-20, 57, -0.725)
+shield_can_soc = cut(shield_can_soc, vent_1)
+shield_can_soc = cut(shield_can_soc, vent_2)
+shield_can_soc = cut(shield_can_soc, vent_3)
+shield_can_soc = cut(shield_can_soc, vent_4)
+del("vent_1")
+del("vent_2")
+del("vent_3")
+del("vent_4")
+soc_die = [box(12, 10, 0.25) | move(2, 52, -0.875), box(9, 7, 0.3) | move(2, 52, -0.6)]
+batt_pts = [(30, 7), (29.6, 8.5), (28.1, 9.6), (27, 10), (20, 10), (-20, 10), (-27, 10), (-28.1, 9.6), (-29.6, 8.5), (-30, 7), (-30, -7), (-29.6, -8.5), (-28.1, -9.6), (-27, -10), (-20, -10), (20, -10), (27, -10), (28.1, -9.6), (29.6, -8.5), (30, -7)]
+battery_cell = extrude2d(batt_pts, -2.75, -2.2) | move(0, 52, 0)
 # Amber FPC ribbons: display link + power link, seated flush on the plate
 ribbon_fpcs = [box(30, 6, 0.35) | move(-58, 41, -0.825), box(26, 5, 0.35) | move(-8, 40, -0.825)]
-# Board-to-board connector header where the ribbons meet the plate
-connector_hdr = box(14, 8, 0.55) | move(24, 44, -0.725)
+# Board-to-board connector header where the ribbons meet the plate, with gold pins
+connector_hdr = box(14, 8, 0.35) | move(24, 44, -0.825)
+connector_pins = [box(0.9, 0.9, 0.2) | move(18 + i * 1.7, 41.5, -0.55) for i in range(8)]
 
 # Side buttons on the right edge: power + volume rocker pair,
 # each seated in a matching recess cut from the chassis edge
@@ -118,6 +179,9 @@ chassis = cut(chassis, btn_recess_vol_dn)
 del("btn_recess_power")
 del("btn_recess_vol_up")
 del("btn_recess_vol_dn")
+# v4: chamfer the unibody rims so light catches the edges like a machined slab
+chassis = chassis | bevel("top_rim", 0.7)
+chassis = chassis | bevel("bottom_rim", 0.7)
 side_btn_power = box(2.4, 24, 3.0) | move(125.8, 30, 0)
 side_btn_vol_up = box(2.4, 16, 3.0) | move(125.8, 0, 0)
 side_btn_vol_dn = box(2.4, 16, 3.0) | move(125.8, -28, 0)
@@ -125,9 +189,28 @@ side_btn_vol_dn = box(2.4, 16, 3.0) | move(125.8, -28, 0)
 # USB-C port tongue inside the bottom-edge cutout
 usb_tongue = box(14, 2.0, 1.0) | move(0, -hh + 0.5, 0)
 
-# Speaker grille plates seated in the bottom-edge cutouts
+# v4 speaker grilles: slotted plates (three through-slots each) seated in the
+# bottom-edge cutouts — real grilles are perforated, not solid
+slot_l1 = box(1.2, 4.4, 2.0) | move(-72.4, -hh + 0.6, 0)
+slot_l2 = box(1.2, 4.4, 2.0) | move(-70.0, -hh + 0.6, 0)
+slot_l3 = box(1.2, 4.4, 2.0) | move(-67.6, -hh + 0.6, 0)
+slot_r1 = box(1.2, 4.4, 2.0) | move(67.6, -hh + 0.6, 0)
+slot_r2 = box(1.2, 4.4, 2.0) | move(70.0, -hh + 0.6, 0)
+slot_r3 = box(1.2, 4.4, 2.0) | move(72.4, -hh + 0.6, 0)
 speaker_grille_l = box(8.6, 3.4, 1.6) | move(-70, -hh + 0.6, 0)
+speaker_grille_l = cut(speaker_grille_l, slot_l1)
+speaker_grille_l = cut(speaker_grille_l, slot_l2)
+speaker_grille_l = cut(speaker_grille_l, slot_l3)
 speaker_grille_r = box(8.6, 3.4, 1.6) | move(70, -hh + 0.6, 0)
+speaker_grille_r = cut(speaker_grille_r, slot_r1)
+speaker_grille_r = cut(speaker_grille_r, slot_r2)
+speaker_grille_r = cut(speaker_grille_r, slot_r3)
+del("slot_l1")
+del("slot_l2")
+del("slot_l3")
+del("slot_r1")
+del("slot_r2")
+del("slot_r3")
 
 # Red Magic Key slider on the top edge
 magic_key = box(28, 2.6, 3.0) | move(62, hh + 2, 0)
@@ -163,5 +246,8 @@ speaker_grille_l = speaker_grille_l | mat("plastic_matte", color=(0.16, 0.16, 0.
 speaker_grille_r = speaker_grille_r | mat("plastic_matte", color=(0.16, 0.16, 0.18), metallic=0.3, roughness=0.6)
 magic_key = magic_key | mat("red_glossy", color=(0.75, 0.08, 0.1), emissive=(0.15, 0.02, 0.03), metallic=0.5, roughness=0.2)
 stylus = stylus | mat("alu_matte", color=(0.13, 0.13, 0.14), metallic=1.0, roughness=0.58)
+pcb_traces = pcb_traces | mat("copper_shiny", color=(0.72, 0.45, 0.2), metallic=1.0, roughness=0.3)
+smd_parts = smd_parts | mat("smd_matte", color=(0.12, 0.1, 0.1), metallic=0.2, roughness=0.6)
+connector_pins = connector_pins | mat("gold_shiny", color=(0.83, 0.68, 0.28), metallic=1.0, roughness=0.2)
 
-parts = [chassis, display_glass, rear_glass_strip, internals_plate, lens_1, lens_2, lens_cap_1, lens_cap_2, flash, lens_ring_1, lens_ring_2, rgb_fan_ring, fan_hub, fan_blades, shield_can_soc, soc_die, battery_cell, ribbon_fpcs, connector_hdr, side_btn_power, side_btn_vol_up, side_btn_vol_dn, usb_tongue, speaker_grille_l, speaker_grille_r, magic_key, stylus]
+parts = [chassis, display_glass, rear_glass_strip, internals_plate, lens_1, lens_2, lens_cap_1, lens_cap_2, flash, lens_ring_1, lens_ring_2, rgb_fan_ring, fan_hub, fan_blades, shield_can_soc, soc_die, battery_cell, ribbon_fpcs, connector_hdr, connector_pins, pcb_traces, smd_parts, side_btn_power, side_btn_vol_up, side_btn_vol_dn, usb_tongue, speaker_grille_l, speaker_grille_r, magic_key, stylus]
