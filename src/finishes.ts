@@ -16,8 +16,8 @@ export const FINISHES: Finish[] = [
     id: 'space-black',
     label: 'Space Black',
     color: '#17171a',
-    metalness: 0.9,
-    roughness: 0.42,
+    metalness: 1.0,
+    roughness: 0.58,
     swatch: 'linear-gradient(135deg, #2a2a2e 0%, #101013 60%, #1c1c20 100%)',
   },
   {
@@ -25,7 +25,7 @@ export const FINISHES: Finish[] = [
     label: 'Silver',
     color: '#d6d8dc',
     metalness: 1,
-    roughness: 0.24,
+    roughness: 0.52,
     swatch:
       'linear-gradient(135deg, #f2f4f6 0%, #c9ccd2 45%, #e8eaee 70%, #b9bcc2 100%)',
   },
@@ -34,7 +34,7 @@ export const FINISHES: Finish[] = [
     label: 'Starlight',
     color: '#e9d9c2',
     metalness: 0.95,
-    roughness: 0.34,
+    roughness: 0.55,
     swatch:
       'linear-gradient(135deg, #f4e7d4 0%, #e2c9a8 50%, #f0dfc8 75%, #d8bd9a 100%)',
   },
