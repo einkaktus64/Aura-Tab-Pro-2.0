@@ -12,29 +12,30 @@ const LINKS = [
   { label: 'Buy', href: '#buy' },
 ];
 
-/** Fixed, blur-backed top navigation. Collapses to a menu on small screens. */
+/** Floating glass pill navigation — the signature Liquid Glass element.
+ * Collapses to a menu capsule on small screens. */
 export function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="glass-strong fixed inset-x-0 top-0 z-50 border-b border-white/10">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-6">
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-4">
+      <div className="glass-strong mx-auto flex h-14 max-w-6xl items-center gap-4 rounded-full px-5 sm:px-6">
         <a
           href="#overview"
           className="flex items-center gap-2 text-sm font-medium tracking-tight text-white"
           onClick={() => setOpen(false)}
         >
-          <Logo size={32} />
+          <Logo size={28} />
           Aura&nbsp;Tab&nbsp;Pro
         </a>
 
         {/* Desktop links */}
-        <ul className="ml-auto hidden items-center gap-6 text-sm text-neutral-400 md:flex">
+        <ul className="ml-auto hidden items-center gap-5 text-sm text-neutral-400 md:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="transition-colors hover:text-white"
+                className="rounded-full px-2 py-1 transition-colors hover:text-white"
               >
                 {l.label}
               </a>
@@ -47,21 +48,21 @@ export function Nav() {
           type="button"
           aria-label={open ? 'Close menu' : 'Open menu'}
           aria-expanded={open}
-          className="ml-auto text-neutral-300 md:hidden"
+          className="ml-auto rounded-full p-1.5 text-neutral-300 md:hidden"
           onClick={() => setOpen((v) => !v)}
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
-      </nav>
+      </div>
 
-      {/* Mobile dropdown */}
+      {/* Mobile menu — opaque capsule floating below the pill */}
       {open && (
-        <ul className="flex flex-col gap-1 border-t border-white/10 bg-black px-6 pb-4 pt-2 text-sm text-neutral-300 md:hidden">
+        <ul className="mx-auto mt-2 flex max-w-6xl flex-col gap-1 rounded-3xl border border-white/10 bg-black px-5 py-3 text-sm text-neutral-300 md:hidden">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
-                className="block rounded-lg px-2 py-2 transition-colors hover:bg-white/5 hover:text-white"
+                className="block rounded-xl px-2 py-2 transition-colors hover:bg-white/5 hover:text-white"
                 onClick={() => setOpen(false)}
               >
                 {l.label}

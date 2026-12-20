@@ -31,7 +31,7 @@ export function Display() {
       <div className="mt-12 grid grid-cols-2 gap-4 text-center sm:grid-cols-4 sm:gap-6">
         {STATS.map((s, i) => (
           <Reveal key={s.label} delay={i * 0.08}>
-            <div className="glass rounded-2xl px-4 py-5 sm:px-5 sm:py-6">
+            <div className="glass rounded-3xl px-4 py-5 sm:px-5 sm:py-6">
               <p className="text-3xl font-semibold text-white sm:text-4xl">{s.value}</p>
               <p className="mt-1 text-xs tracking-wide text-neutral-500 uppercase">{s.label}</p>
             </div>

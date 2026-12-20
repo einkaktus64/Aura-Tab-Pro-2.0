@@ -42,7 +42,7 @@ function Typewriter() {
   const done = typed === LINES[line].length;
 
   return (
-    <div className="glass mx-auto w-full max-w-xl rounded-2xl p-6 text-left">
+    <div className="glass mx-auto w-full max-w-xl rounded-3xl p-6 text-left">
       <div className="mb-4 flex items-center gap-2 text-xs text-neutral-500">
         <span className="inline-block h-2 w-2 rounded-full bg-emerald-400/80" />
         Aura Intelligence — on-device
